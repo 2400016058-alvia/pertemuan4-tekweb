@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Useless Facts</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    .card-anim { transition: opacity .25s, transform .25s; }
+    .fade-out { opacity: 0; transform: translateY(8px); }
+    .fade-in { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+
+<body class="bg-gradient-to-b from-[#eef4ff] to-[#dfeaff] min-h-screen flex justify-center items-start pt-20 px-4">
+
+  <div class="text-center">
+    <div class="flex justify-center items-center gap-3 mb-6">
+      <img src="emoji/emoji.jpg" class="w-12 h-12" />
+      <h1 class="text-4xl font-extrabold text-[#1e293b]">😏 Random Useless Facts</h1>
+    </div>
+
+    <div id="factCard"
+      class="bg-white w-[360px] md:w-[450px] mx-auto p-10 rounded-3xl shadow-xl card-anim fade-in cursor-pointer">
+
+      <p id="factText" class="text-[#374151] text-lg leading-relaxed">
+        Pisang itu berry, tapi stroberi bukan. Hidup ini penuh kebohongan.
+      </p>
+
+      <!-- LOADING SPINNER -->
+      <div id="loading" class="hidden flex justify-center my-4">
+        <div class="w-6 h-6 border-4 border-blue-300 border-t-transparent rounded-full animate-spin"></div>
+      </div>
+
+      <button id="btnNext"
+        class="mt-8 px-6 py-3 rounded-xl text-white font-semibold bg-gradient-to-r from-blue-500 to-indigo-500 shadow-md hover:from-blue-600 hover:to-indigo-600 transition flex items-center gap-2 mx-auto">
+        🔄 Get Another Random Fact
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const facts = [
+      "Pelan-pelan nggak apa-apa. Yang penting kamu tetap jalan.",
+      "Hari ini mungkin berat, tapi kamu juga kuat.",
+      "Kamu nggak harus hebat setiap hari. Yang penting kamu tetap mencoba.",
+      "Istirahat bukan berarti berhenti. Itu bagian dari perjalanan.",
+      "Satu langkah kecil hari ini lebih baik daripada nggak bergerak sama sekali.",
+      "Kamu boleh capek. Kamu cuma nggak boleh menyerah.",
+      "Nggak semua orang paham prosesmu, tapi hasilnya nanti akan bicara.",
+      "Kamu berkembang, bahkan di hari-hari yang terasa diam.",
+      "Jangan bandingkan halamanmu dengan bab orang lain.",
+      "Kesalahan itu tanda bahwa kamu sedang belajar.",
+      "Progress-mu kecil? Tetap progress.",
+      "Kamu sudah melewati banyak hal. Kamu akan melewati ini juga.",
+      "Nggak ada yang terlambat buat mulai lagi.",
+      "Fokus sama yang bisa kamu kontrol. Lepaskan yang tidak.",
+      "Kamu berharga, bahkan saat kamu nggak merasa begitu.",
+      "Percaya sama prosesmu. Hal baik butuh waktu.",
+      "Hari ini susah? Besok bisa lebih baik.",
+      "Kamu pantas mendapatkan hal-hal baik.",
+      "Semua orang mulai dari awal. Kamu juga boleh.",
+      "Langkah kecilmu hari ini bisa jadi hal besar di masa depan."
+    ];
+
+    const factCard = document.getElementById("factCard");
+    const factText = document.getElementById("factText");
+    const btnNext = document.getElementById("btnNext");
+    const loading = document.getElementById("loading");
+
+    function randomFact() {
+      factCard.classList.remove("fade-in");
+      factCard.classList.add("fade-out");
+
+      loading.classList.remove("hidden");
+      factText.classList.add("opacity-40");
+
+      setTimeout(() => {
+        const index = Math.floor(Math.random() * facts.length);
+        factText.textContent = facts[index];
+
+        loading.classList.add("hidden");
+        factText.classList.remove("opacity-40");
+
+        factCard.classList.remove("fade-out");
+        factCard.classList.add("fade-in");
+      }, 400);
+    }
+
+    btnNext.addEventListener("click", (e) => {
+      e.stopPropagation();
+      randomFact();
+    });
+
+    factCard.addEventListener("click", randomFact);
+  </script>
+
+</body>
+</html>
